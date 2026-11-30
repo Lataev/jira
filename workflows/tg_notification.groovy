@@ -9,9 +9,12 @@ import com.atlassian.jira.issue.Issue
 import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
 import com.atlassian.sal.api.net.Request
-import com.atlassian.sal.api.net.TrustedRequestFactory
+// import com.atlassian.sal.api.net.TrustedRequestFactory
 
-def trustedRequestFactory = ComponentAccessor.getOSGiComponentInstanceOfType(TrustedRequestFactory)
+import com.atlassian.sal.api.net.RequestFactory
+
+// def trustedRequestFactory = ComponentAccessor.getOSGiComponentInstanceOfType(TrustedRequestFactory)
+def requestFactory = ComponentAccessor.getOSGiComponentInstanceOfType(RequestFactory)
 
 def escapeMarkdownV2(String text) {
     def specialChars = ['_', '*', '[', ']', '(', ')', '~', '`', '>', '#', '+', '-', '=', '|', '{', '}', '.', '!']
@@ -87,12 +90,12 @@ def requestBody = [
 
 def jsonBody = JsonOutput.toJson(requestBody)
 
-def url1_full = "https://api.telegram.org/bot$api_key/sendMessage"
+def url = "https://api.telegram.org/bot$api_key/sendMessage"
 
-Request request = trustedRequestFactory.createRequest(Request.MethodType.POST, url1_full)
+Request request = requestFactory.createRequest(Request.MethodType.POST, url)
 request.addHeader("Content-Type", "application/json")
 request.setRequestBody(jsonBody)
-
+url
 def check = 0
 def okValue = false
 
